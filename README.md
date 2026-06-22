@@ -1,7 +1,7 @@
-# PSOC™ Edge Training - Security introduction
+# PSOC™ Edge Training - Security Introduction
 
-This training provides an introduction to fundamental security concepts, including 
-cryptography basics, IoT security, and security threats; and then it explores the
+This training provides an introduction to fundamental security concepts, including
+cryptography basics, IoT security, and security threats. It then explores the
 security features available in PSOC™ Edge, providing practical experience using
 Edge Protect Tools, provisioning the device, and enabling secured boot.
 
@@ -12,16 +12,16 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 1. Download the training [content](#content).
 2. Watch the video or review the presentation at your own pace.
 3. Follow the step-by-step instructions in the training manual during the hands-on sections.
-4. Use the provided source files if needed to verify the solution. 
+4. Use the provided source files, if needed, to verify the solution.
 
 ## Training level
 - E2: Intermediate
 
-## Pre-requisites 
+## Prerequisites
 ### Recommended trainings
-- This training doesn't cover basic concepts of ModusToolbox™ and PSOC™ Edge. 
+- This training does not cover basic concepts of ModusToolbox™ and PSOC™ Edge.
   - For an introduction to PSOC™ MCUs, including getting started guides to ModusToolbox™, go to the [PSOC™ Developer Journey](https://www.infineon.com/PSOCdeveloper).
-  - For PSOC™ Edge trainings, from begginer tutorials to advanced trainings, please visit the [PSOC™ Edge E84 Training Collection](https://infineon-academy.csod.com/ui/lms-learner-playlist/PlaylistDetails?playlistId=8f04565f-88f4-4ca7-83b3-22e501656fbd).
+  - For PSOC™ Edge trainings, from beginner tutorials to advanced trainings, please visit the [PSOC™ Edge E84 Training Collection](https://infineon-academy.csod.com/ui/lms-learner-playlist/PlaylistDetails?playlistId=8f04565f-88f4-4ca7-83b3-22e501656fbd).
 
 ### Tools (see [training manual](#content) for versions and installation instructions)
 - [ModusToolbox™ with Eclipse IDE](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup)
@@ -31,9 +31,10 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 
 ## Hardware
 - [KIT_PSE84_EVAL](https://www.infineon.com/evaluation-board/KIT-PSE84-EVAL)
+- [KIT_PSE84_AI](https://www.infineon.com/evaluation-board/kit-pse84-ai)
 
 ## Duration
-- 90min, including video and hands-on labs
+- 90 min, including video and hands-on labs
 
 ## Agenda
 1. Cryptography basics
@@ -52,7 +53,7 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 ## Expected outcome
 - Understand fundamental concepts of security.
 - Get familiar with the PSOC™ Edge security architecture and features.
-- Understand how to transfer the ownership of PSOC™ Edge and how to modify policy file for development.
+- Understand how to transfer the ownership of PSOC™ Edge and how to modify the policy file for development.
 
 ## Content
 - [Training video at Infineon Academy](https://infineon-academy.csod.com/samldefault.aspx?ouid=1&returnURL=%252fDeepLink%252fProcessRedirect.aspx%253fmodule%253dlodetails%2526lo%253d28f341de-0dfd-4066-ba33-30c9aa1e355b)
@@ -71,6 +72,7 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 ## History
 
 | Date | Version | Description |
-| ---- | ---------   |-------------|
-| 02/03/2026 | **  | First public release |  
-| 03/17/2026 | *A  | Minor fixes to lab manual and presentation. See corresponding history. | 
+| ---- | ------- | ----------- |
+| 02/03/2026 | \*\* | First public release |
+| 03/17/2026 | \*A | Minor fixes to lab manual and presentation. See corresponding history. |
+| 06/22/2026 | \*B | Updated to support PSOC™ Edge AI Kit |
