@@ -73,6 +73,7 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 
 | Date | Version | Description |
 | ---- | ------- | ----------- |
-| 02/03/2026 | \*\* | First public release |
+| 02/03/2026 | \*\* | First public release. |
 | 03/17/2026 | \*A | Minor fixes to lab manual and presentation. See corresponding history. |
-| 06/22/2026 | \*B | Updated to support PSOC™ Edge AI Kit |
+| 06/22/2026 | \*B | Updated to support PSOC™ Edge AI Kit. |
+| 07/18/2026 | \*C | Added information to determine the silicon revision before using the Edge Protect Tools commands. |
