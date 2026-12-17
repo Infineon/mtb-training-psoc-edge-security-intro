@@ -1,0 +1,1481 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Hands-on training covering PSOC™ Edge E84 security concepts, Edge Protect Tools, device provisioning, and secured boot.
+">
+      
+      
+        <meta name="author" content="Infineon Technologies AG">
+      
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Lab Manual - PSOC™ Edge Training - Security Introduction</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#psoc-edge-e84-training-manual-for-security-introduction" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="PSOC™ Edge Training - Security Introduction" class="md-header__button md-logo" aria-label="PSOC™ Edge Training - Security Introduction" data-md-component="logo">
+      
+  <img src="assets/images/infineon_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PSOC™ Edge Training - Security Introduction
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab Manual
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Infineon/mtb-training-psoc-edge-security-intro" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Infineon/mtb-training-psoc-edge-security-intro
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="PSOC™ Edge Training - Security Introduction" class="md-nav__button md-logo" aria-label="PSOC™ Edge Training - Security Introduction" data-md-component="logo">
+      
+  <img src="assets/images/infineon_logo.png" alt="logo">
+
+    </a>
+    PSOC™ Edge Training - Security Introduction
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Infineon/mtb-training-psoc-edge-security-intro" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Infineon/mtb-training-psoc-edge-security-intro
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Manual
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="PSE84_Security_Introduction_Training_Manual.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#about-this-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About this document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intended-audience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intended audience
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#required-development-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required development tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-example-basic-secure-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code example: Basic secure application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-creating-a-psoc-edge-application-in-modustoolbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A: Creating a PSOC&trade; Edge application in ModusToolbox&trade;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-kit_pse84_eval-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B: KIT_PSE84_EVAL details
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-kit_pse84_ai-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C: KIT_PSE84_AI details
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revision-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revision history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disclaimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disclaimer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="psoc-edge-e84-training-manual-for-security-introduction">PSOC&trade; Edge E84 training manual for security introduction<a class="headerlink" href="#psoc-edge-e84-training-manual-for-security-introduction" title="Permanent link">&para;</a></h1>
+<h2 id="about-this-document">About this document<a class="headerlink" href="#about-this-document" title="Permanent link">&para;</a></h2>
+<p>This training manual introduces PSOC&trade; Edge E84 security through hands-on application, device provisioning, and secure boot.</p>
+<h2 id="scope-and-purpose">Scope and purpose<a class="headerlink" href="#scope-and-purpose" title="Permanent link">&para;</a></h2>
+<p>In this training, the user will create a basic secure application, transfer device ownership, enable secure boot, and verify a signed application. An optional challenge changes the application boot address.</p>
+<h2 id="intended-audience">Intended audience<a class="headerlink" href="#intended-audience" title="Permanent link">&para;</a></h2>
+<p>This manual is intended for design engineers, technicians, and developers of electronic systems.</p>
+<h3 id="table-of-contents">Table of contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="#about-this-document">About this document</a></li>
+<li><a href="#scope-and-purpose">Scope and purpose</a></li>
+<li><a href="#intended-audience">Intended audience</a></li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#required-development-tools">Required development tools</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#code-example-basic-secure-application">Code example: Basic secure application</a></li>
+<li><a href="#appendix-a">Appendix A: Creating a PSOC&trade; Edge application in ModusToolbox™</a></li>
+<li><a href="#appendix-b">Appendix B: KIT_PSE84_EVAL details</a></li>
+<li><a href="#appendix-c">Appendix C: KIT_PSE84_AI details</a></li>
+<li><a href="#revision-history">Revision history</a></li>
+<li><a href="#disclaimer">Disclaimer</a></li>
+</ul>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>This manual provides step-by-step instructions to create, configure, build, and run application code examples on the PSOC&trade; Edge E84 devices.</p>
+<h2 id="required-development-tools">Required development tools<a class="headerlink" href="#required-development-tools" title="Permanent link">&para;</a></h2>
+<h3 id="hardware">Hardware<a class="headerlink" href="#hardware" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Either the <a href="https://www.infineon.com/evaluation-board/KIT-PSE84-EVAL">PSOC&trade; Edge E84 Evaluation Kit</a> (KIT_PSE84_EVAL_EPC2) or the <a href="https://www.infineon.com/evaluation-board/kit-pse84-ai">PSOC&trade; Edge AI Evaluation Kit</a> (KIT_PSE84_AI)<ul>
+<li>For KIT_PSE84_EVAL_EPC2, set BOOT switch SW6 to ON/HIGH and set J20 and J21 to Tristate/Not connected (NC). See <a href="#appendix-b">Appendix B</a> for the board locations</li>
+</ul>
+</li>
+<li>A USB cable for the kit's KitProg3 program/debug connector</li>
+</ul>
+<h3 id="software">Software<a class="headerlink" href="#software" title="Permanent link">&para;</a></h3>
+<ul>
+<li>ModusToolbox™ software v3.9 or later, installed using the <a href="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup">ModusToolbox™ Setup tool</a></li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a> with the <strong>Infineon ModusToolbox™ for VS Code</strong> extension v1.10.0 or later, installed from the VS Code Marketplace</li>
+<li>Edge Protect Security Suite v2.2.0 or later, installed using the <a href="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup">ModusToolbox™ Setup tool</a></li>
+<li>ModusToolbox™ Programming Tools v1.9.0 or later, installed using the <a href="https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup">ModusToolbox™ Setup tool</a></li>
+<li>The BSP matching the kit: KIT_PSE84_EVAL_EPC2 v1.4.0 or later, or KIT_PSE84_AI v1.4.0 or later</li>
+<li>A serial terminal emulator such as Tera Term or PuTTY</li>
+</ul>
+<blockquote>
+<p><strong>Notes:</strong>
+  Command-line project creation instructions are also provided in <a href="#appendix-a">Appendix A</a>.
+  Different tool and kit versions may require minor workflow changes.</p>
+</blockquote>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Follow the steps outlined below:</p>
+<ol>
+<li>
+<p>Install the software and obtain the hardware listed in the <a href="#required-development-tools">Required development tools</a> section</p>
+</li>
+<li>
+<p>This document does not cover basic concepts of ModusToolbox&trade; and PSOC&trade; Edge. For an introduction to PSOC&trade;, including a getting started guide to ModusToolbox, go to: <a href="https://www.infineon.com/product-information/psocdeveloper">https://www.infineon.com/product-information/psocdeveloper</a></p>
+</li>
+<li>
+<p>For PSOC&trade; Edge trainings, including beginner tutorials to advanced trainings, go to: <a href="https://infineon-academy.csod.com/ui/lms-learner-playlist/PlaylistDetails?playlistId=8f04565f-88f4-4ca7-83b3-22e501656fbd">PSOC&trade; Edge E84 Training Collection</a></p>
+</li>
+</ol>
+<h2 id="code-example-basic-secure-application">Code example: Basic secure application<a class="headerlink" href="#code-example-basic-secure-application" title="Permanent link">&para;</a></h2>
+<h3 id="objective">Objective<a class="headerlink" href="#objective" title="Permanent link">&para;</a></h3>
+<p>This code example guides you through signing a basic application (proj_cm33_s) and activating secure boot in the extended boot. When secure boot is enabled, extended boot validates the application before loading it.</p>
+<p>This example can also use the Edge Protect bootloader code example. When the secure boot is enabled in extended boot, the edge protect bootloader is validated by the extended boot, after which the Edge Protect bootloader verifies and launches it. All projects (proj_cm33_s, proj_cm33_ns, and proj_cm55) need to be signed for the Edge Protect bootloader to validate the image successfully.</p>
+<h3 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h3>
+<p>The code example demonstrates the chain of trust and secured boot flow with “secured boot” enabled or disabled in the extended boot.</p>
+<h4 id="chain-of-trust-cot-with-extended-boot">Chain of trust (CoT) with extended boot<a class="headerlink" href="#chain-of-trust-cot-with-extended-boot" title="Permanent link">&para;</a></h4>
+<p>The CoT with the Extended boot is described in <a href="#chain-of-trust">Figure 1</a>.</p>
+<div id = "chain-of-trust" class="figure-images">
+<img src="assets/images/chain_of_trust_cot_with_extended_boot.png" alt="Chain of trust (CoT) with Extended Boot" style="width:550px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<h4 id="chain-of-trust-cot-with-extended-boot-and-edge-protect-bootloader">Chain of trust (CoT) with extended boot and edge protect bootloader<a class="headerlink" href="#chain-of-trust-cot-with-extended-boot-and-edge-protect-bootloader" title="Permanent link">&para;</a></h4>
+<p>The CoT with the extended boot and edge protect bootloader is described in <a href="#chain-of-trust-and-edge-protect">Figure 2</a>.</p>
+<div id = "chain-of-trust-and-edge-protect" class="figure-images">
+<img src="assets/images/chain_of_trust_with_edge_protect_bootloader.png" alt="Chain of trust with edge protect bootloader" style="width:570px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<h3 id="hardware-diagram">Hardware diagram<a class="headerlink" href="#hardware-diagram" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kit</th>
+<th>UART pins</th>
+<th>LED pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KIT_PSE84_EVAL_EPC2</td>
+<td>P6_7 (UART_TX)  <br>P6_5 (UART_RX)</td>
+<td>P16_7</td>
+</tr>
+<tr>
+<td>KIT_PSE84_AI</td>
+<td>P6_7 (UART_TX)  <br>P6_5 (UART_RX)</td>
+<td>P10_7</td>
+</tr>
+</tbody>
+</table>
+<div class="figure-images">
+<img src="assets/images/hardware_diagram_of_kit_pse84_eval_epc2.png" alt="Hardware diagram of KIT_PSE84_EVAL_EPC2" style="width:680px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<div class="figure-images">
+<img src="assets/images/hardware_diagram_of_kit_pse84_ai.png" alt="Hardware diagram of KIT_PSE84_AI" style="width:680px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<h3 id="project-creation">Project creation<a class="headerlink" href="#project-creation" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Follow <a href="#appendix-a">Appendix A</a> to create and open an application in Visual Studio Code. Select the BSP for the user's kit and the <strong>PSOC™ Edge Basic Secure App</strong> inside the <strong>Security</strong> section</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/Lab1_createApp.png" alt="Select the PSOC Edge Basic Secure App in Project Creator" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="2">
+<li>
+<p>Connect the kit's KitProg3 program/debug USB connector to the PC</p>
+</li>
+<li>
+<p>In the ModusToolbox™ Assistant <strong>Application</strong> tab, select the top-level application and click <strong>Program</strong> to build and program it</p>
+<blockquote>
+<p><strong>Note:</strong> Select the top-level application, not an individual CPU project, so that all application projects are built and programmed together.</p>
+</blockquote>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/Lab1_ProgramApp.png" alt="Program the application in the ModusToolbox Assistant" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
+<p>After successfully programming the device, connect a serial terminal to the kit's KitProg3 COM port and configure it for 115200 baud, 8 data bits, no parity, and 1 stop bit. Then, press the kit reset button. The terminal output shows the message, and the kit LED blinks at approximately 1 Hz. </p>
+<div class="figure-images">
+<img src="assets/images/Lab1_Output.png" alt="Terminal output" style="width:596px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<h3 id="ownership-transfer">Ownership transfer<a class="headerlink" href="#ownership-transfer" title="Permanent link">&para;</a></h3>
+<h4 id="configure-edge-protect-tools">Configure Edge Protect tools<a class="headerlink" href="#configure-edge-protect-tools" title="Permanent link">&para;</a></h4>
+<p>Edge Protect tools are packaged with <strong>Edge Protect Security Suite</strong>. To run the executable in your system, ensure that the executable path is added to your environment “PATH”.</p>
+<ol>
+<li>
+<p>Open the <strong>Environment Variables</strong> on your system</p>
+</li>
+<li>
+<p>Select the <strong>Path</strong> variable and click <strong>Edit</strong>. Modify the user variable rather than the system variable</p>
+<p><div class="figure-images">
+<img src="assets/images/Lab1_SystemVars.png" alt="Windows Environment Variables" style="width:480px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div></p>
+</li>
+<li>
+<p>Add the path pointing to the Edge Protect Tools executable. The default path on Windows is <em><code>C:\Users\&lt;user&gt;\Infineon\Tools\ModusToolbox-Edge-Protect-Security-Suite-&lt;version&gt;\tools\edgeprotecttools\bin</code></em></p>
+</li>
+<li>
+<p>Click <strong>OK</strong> to save the variable</p>
+</li>
+<li>
+<p>Open a command prompt and run the following command to confirm that the version matches the version recommended in <a href="#required-development-tools">Required development tools</a></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>version
+</code></pre></div>
+</li>
+<li>
+<p>If the version does not match, check whether other versions are available in the system path</p>
+<div class="highlight"><pre><span></span><code>where<span class="w"> </span>edgeprotecttools
+</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> If the path is modified, close and reopen the command prompt to apply the new path.</p>
+</blockquote>
+</li>
+</ol>
+<h4 id="determine-silicon-revision">Determine silicon revision<a class="headerlink" href="#determine-silicon-revision" title="Permanent link">&para;</a></h4>
+<p>Before running Edge Protect tools commands, determine whether the device has B0 or B1 silicon revision. Edge Protect tools v2.0.0 and later support B1 and default to that revision for commands with the <code>--target</code> / <code>-t</code> option. B0 devices require the additional <code>--rev B0</code> argument for those commands.</p>
+<ol>
+<li>
+<p>Query the device information. For EPC2 devices, including <strong>KIT_PSE84_EVAL_EPC2</strong> and <strong>KIT_PSE84_AI</strong>, run:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>device-info
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>device-info
+</code></pre></div>
+<p>Locate the silicon revision field in the output and check whether it reports <strong>Rev. B0</strong> or <strong>Rev. B1</strong>.</p>
+<p><div class="figure-images">
+<img src="assets/images/device-info-silicon-revision.png" alt="Device information output showing silicon revision" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div></p>
+</li>
+<li>
+<p>Choose the command syntax for the reported revision. Apply this rule to every subsequent Edge Protect tools command that uses <code>--target</code> / <code>-t</code></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Silicon revision</th>
+<th>Action required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>Include <code>--rev B0</code> (case-insensitive) with commands that use <code>--target</code> / <code>-t</code></td>
+</tr>
+<tr>
+<td>B1</td>
+<td>No revision argument is required</td>
+</tr>
+</tbody>
+</table>
+<p>For example, initialize the tools using the appropriate command:</p>
+<table>
+<thead>
+<tr>
+<th>Silicon revision</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td><code>edgeprotecttools -t pse8xs2 --rev B0 init</code></td>
+</tr>
+<tr>
+<td>B1</td>
+<td><code>edgeprotecttools -t pse8xs2 init</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="transfer-of-ownership">Transfer of ownership<a class="headerlink" href="#transfer-of-ownership" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p>In a command prompt, navigate to the application folder, replacing the example path with the folder created in Project Creator:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>C:/workspace/Security_Intro/Basic_secure_app
+</code></pre></div>
+</li>
+<li>
+<p>Initialize Edge Protect Tools:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>init
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>init
+</code></pre></div>
+</li>
+<li>
+<p>Configure the OpenOCD path for Edge Protect Tools, replacing <code>&lt;openocd_path&gt;</code> with the installed OpenOCD directory. For a default installation of ModusToolbox™ Programming Tools, the OpenOCD directory is <em><code>C:/Infineon/Tools/ModusToolboxProgtools-&lt;version&gt;/openocd</code></em>. Adjust the path for the installed version and location</p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>set-ocd<span class="w"> </span>--name<span class="w"> </span>openocd<span class="w"> </span>--path<span class="w"> </span>&lt;openocd_path&gt;
+</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> In Windows OS, the backward slashes () must be changed to forward slash (/) or enclose the openocd path in quotes (“ ”) to ensure the command is executed correctly.</p>
+</blockquote>
+</li>
+<li>
+<p>Generate one key pair (private and public keys) using edgeprotecttools by executing the following command: </p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>create-key<span class="w"> </span>--key-type<span class="w"> </span>ECDSA-P256<span class="w"> </span>--output<span class="w"> </span>keys/oem_private_key_0.pem<span class="w"> </span>keys/oem_public_key_0.pem
+</code></pre></div>
+</li>
+</ol>
+<h5 id="create-certificate-signing-request-csr">Create certificate signing request (CSR)<a class="headerlink" href="#create-certificate-signing-request-csr" title="Permanent link">&para;</a></h5>
+<ol>
+<li>
+<p>The following command generates a CSR that can be submitted to Infineon to obtain an Infineon-signed OEM certificate (OEM_CERT). For development, the life cycle stage is set to <strong>Development</strong></p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>oem-csr<span class="w"> </span>--certificate-name<span class="w"> </span><span class="s2">"oem-cert"</span><span class="w"> </span>--oem<span class="w"> </span><span class="s2">"Dummy OEM"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"Dummy Project"</span><span class="w"> </span>--project-number<span class="w"> </span><span class="s2">"1234"</span><span class="w"> </span>--public-key-0<span class="w"> </span>keys/oem_public_key_0.pem<span class="w"> </span>--cert-type<span class="w"> </span>development<span class="w"> </span>--output<span class="w"> </span>packets/apps/prov_oem/oem_csr.bin<span class="w"> </span>--sign-key-0<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>oem-csr<span class="w"> </span>--certificate-name<span class="w"> </span><span class="s2">"oem-cert"</span><span class="w"> </span>--oem<span class="w"> </span><span class="s2">"Dummy OEM"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"Dummy Project"</span><span class="w"> </span>--project-number<span class="w"> </span><span class="s2">"1234"</span><span class="w"> </span>--public-key-0<span class="w"> </span>keys/oem_public_key_0.pem<span class="w"> </span>--cert-type<span class="w"> </span>development<span class="w"> </span>--output<span class="w"> </span>packets/apps/prov_oem/oem_csr.bin<span class="w"> </span>--sign-key-0<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+</li>
+</ol>
+<h5 id="get-the-csr-signed-from-infineon">Get the CSR signed from Infineon<a class="headerlink" href="#get-the-csr-signed-from-infineon" title="Permanent link">&para;</a></h5>
+<ol>
+<li>
+<p>Sign up for an Infineon Online Software Tools and Services (OSTS) account. Any developer may create an OSTS account by registering at <a href="https://osts.infineon.com/">osts.infineon.com</a></p>
+</li>
+<li>
+<p>After registering, sign in to the OSTS account and click <strong>Edge Protect Signing Service</strong></p>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/open_edge_protect_signing_services.png" alt="Open Edge Protect Signing Services" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="3">
+<li>Click the Upload <strong>New Certificate Request</strong> button</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/create_a_new_certificate_request.png" alt="Create a new certificate request" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="4">
+<li>
+<p>Enter the certificate details:</p>
+</li>
+<li>
+<p>Enter <code>oem</code> in the <strong>Name</strong> field, without spaces or special characters</p>
+</li>
+<li>
+<p>Select <strong>PSOC™ Edge E8x2/E8x3/E8x5/E8x6</strong> as <strong>MCU Revision</strong></p>
+</li>
+<li>
+<p>Enter the description for the certificate in the <strong>Description</strong> field</p>
+</li>
+<li>
+<p>Click <strong>Drop file here or click upload</strong> and select <em><code>&lt;application-directory&gt;/packets/apps/prov_oem/oem_csr.bin</code></em></p>
+</li>
+<li>
+<p>Click <strong>Submit</strong></p>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/enter_the_certificate_details.png" alt="Enter the certificate details" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="10">
+<li>Download the signed certificate from the list of certificates under <strong>Manage Certificate.</strong> Creating the certificate takes a few minutes</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/download_the_certificate.png" alt="Download the certificate" style="width:600px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="11">
+<li>The certificate is downloaded in <em><code>*_cert.bin</code></em> format. For example, if the certificate name is “oem”, the downloaded file is <em><code>oem_cert.bin</code></em>. Copy the downloaded certificate to the application inside the following directory <em><code>&lt;application-directory&gt;/packets/apps/prov_oem</code></em></li>
+</ol>
+<h5 id="provision-the-device-with-user-certificate-and-keys">Provision the device with user certificate and keys<a class="headerlink" href="#provision-the-device-with-user-certificate-and-keys" title="Permanent link">&para;</a></h5>
+<ol>
+<li>
+<p>Connect the kit to the PC if it is not already connected</p>
+</li>
+<li>
+<p>In a command prompt, navigate to <em><code>&lt;application-directory&gt;</code></em> and execute the following command:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem<span class="w"> </span>--ifx-oem-cert<span class="w"> </span>packets/apps/prov_oem/oem_cert.bin
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem<span class="w"> </span>--ifx-oem-cert<span class="w"> </span>packets/apps/prov_oem/oem_cert.bin
+</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> The <code>--ifx-oem-cert</code> parameter is required to change keys and the certificate or replace the Extended Boot image. It can be omitted when changing only the OEM policy configuration.</p>
+</blockquote>
+</li>
+<li>
+<p>Verify in the logs that provisioning completed successfully</p>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/successful_provisioning_passed_outcome.png" alt="Successful provisioning passed outcome" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<blockquote>
+<p><strong>Note:</strong> If the PROVISIONING PASSED banner is absent and “ERROR: Unable to read current LCS value” appears, run the command again.</p>
+</blockquote>
+<h3 id="enable-secure-boot-in-extended-boot">Enable Secure boot in Extended boot<a class="headerlink" href="#enable-secure-boot-in-extended-boot" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Edit <em><code>&lt;application-directory&gt;/policy/policy_oem_provisioning.json</code></em>, set the <code>secure_boot</code> parameter's <code>value</code> to <code>true</code>, and save the file</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/enabling_secure_boot_in_policy.png" alt="Enabling secure boot in policy" style="width:479px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="2">
+<li>
+<p>In the command prompt, navigate to <em><code>&lt;application-directory&gt;</code></em> and execute the following command to provision the device with the updated policy:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+</li>
+<li>
+<p>Reset the kit and observe that the application does not execute</p>
+<blockquote>
+<p><strong>Note:</strong> At this stage, the secure boot is enabled in extended boot. The application does not boot after reset because it is not signed. Follow the steps below to enable post-build signing of the CM33 S image in the code example. After programming the signed CM33 secure image, extended boot can verify its signature and boot the application.</p>
+</blockquote>
+</li>
+</ol>
+<h3 id="enable-signing-of-the-first-user-application-cm33-secure-project">Enable signing of the first user application (CM33 secure project)<a class="headerlink" href="#enable-signing-of-the-first-user-application-cm33-secure-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In the ModusToolbox™ Basic Secure App code example, double-click on the <em><code>common.mk</code></em> file under the top-level directory to open it for editing</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/open_common_mk_in_the_application.png" alt="Open common.mk in the application" style="width:539px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="2">
+<li>Set <code>COMBINE_SIGN_JSON</code> to <em><code>configs/secure_boot_with_extended_boot.json</code></em> and save <em><code>common.mk</code></em>. The signing configuration references the private key generated earlier</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/edit_the_json_file_path_in_common_mk_file.png" alt="Edit the JSON file path in common.mk file" style="width:600px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="3">
+<li>
+<p>In the <strong>ModusToolbox™ Assistant</strong> application tab, select the top-level application and click <strong>Program</strong> to rebuild and program it</p>
+</li>
+<li>
+<p>Check the terminal output to verify that the application has booted successfully</p>
+</li>
+</ol>
+<h3 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h3>
+<p>In this exercise, the following are completed:</p>
+<ul>
+<li>Generated keys and a certificate</li>
+<li>Transferred device ownership</li>
+<li>Enabled ‘secure boot’ in Extended Boot</li>
+<li>Launched a verified application</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> (Try it yourself) Use wrong keys to sign the application and test whether the application boots.</p>
+</blockquote>
+<h3 id="challenges">Challenges<a class="headerlink" href="#challenges" title="Permanent link">&para;</a></h3>
+<p>Change the start address of the secure project (proj_cm33_s) to start from <code>0x70200000</code>.</p>
+<p><strong>Suggestions</strong></p>
+<ul>
+<li>Modify the start address in the extended boot policy file</li>
+<li>Use Memory configurator to customize the memory map</li>
+<li>Verify that the signing configuration uses the updated secure application address</li>
+</ul>
+<h3 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open the policy file and update the <code>oem_alt_app_address</code> in the extended boot policy to <code>0x70200000</code></li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/change_oem_alt_app_address_in_policy_file.png" alt="Change oem_alt_app_address in policy file" style="width:680px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="2">
+<li>
+<p>Provision the device with the updated policy file:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+</li>
+<li>
+<p>Reset the kit and observe that the application does not execute. After provisioning, the extended boot will look for a valid user application at the address <code>0x70200000</code></p>
+</li>
+<li>
+<p>Open <strong>Device Configurator</strong> by clicking <strong>Configure Device</strong> in the <strong>ModusToolbox™ Assistant</strong> Application tab, or run <code>make device-configurator</code> from the application directory</p>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/open_the_device_configurator.png" alt="Open the Device Configurator" style="width:609px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="5">
+<li>In device configurator, open the <strong>Memory</strong> tab, and double-click the <strong>m33s_nvm</strong> region inside <strong>Serial Memory Interface block 0, memory 1</strong></li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/select_memory_region_in_memory_configurator.png" alt="Select memory region in memory configurator" style="width:900px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="6">
+<li>Set the memory region start offset to <code>0x00200000</code> and adjust the image size to <code>0x00100000</code> so that it does not overlap with the next section. Then, click <strong>OK</strong></li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/adjust_memory_offset_and_size.png" alt="Adjust memory offset and size" style="width:608px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="7">
+<li>
+<p>Save the changes (Ctrl+S) in <strong>Device Configurator</strong> to regenerate files, then close the tool</p>
+</li>
+<li>
+<p>If the cm33_s application contains veneer files, remove them. This is required because the address of the secure project was modified after the last build</p>
+</li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/remove_veneer_files_from_cm33_s.png" alt="Remove veneer files from cm33_s" style="width:350px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="9">
+<li>Build and run the application. Verify that the application executes again</li>
+</ol>
+<h3 id="revert-to-default-configuration"><span id="_Revert_to_default"></span>Revert to default configuration<a class="headerlink" href="#revert-to-default-configuration" title="Permanent link">&para;</a></h3>
+<p>The changes made during this training may affect the default behavior of other code examples. Revert the changes unless you intend to continue using a provisioned device or a custom boot address.</p>
+<ol>
+<li>In <em><code>policy/policy_oem_provisioning.json</code></em>, set <code>secure_boot</code> to <code>false</code></li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/disabling_secure_boot.png" alt="Disabling secure boot" style="width:624px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="2">
+<li>Set <code>oem_alt_app_address</code> to its default value, <code>0x70100000</code></li>
+</ol>
+<div class="figure-images">
+<img src="assets/images/revert_oem_alt_app_address.png" alt="Revert oem_alt_app_address" style="width:547px; max-width:100%; height:auto; display:block; margin:0 auto;" />
+</div>
+
+<ol start="3">
+<li>
+<p>Revert any other policy changes made during the training and save the policy file</p>
+</li>
+<li>
+<p>Provision the device using the private key created during ownership transfer:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>provision-device<span class="w"> </span>-p<span class="w"> </span>policy/policy_oem_provisioning.json<span class="w"> </span>--key<span class="w"> </span>keys/oem_private_key_0.pem
+</code></pre></div>
+</li>
+<li>
+<p>If the challenge is completed, restore the original memory configuration or create a new copy of the Basic Secure App. Rebuild and program an application at the default address to verify that it starts</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> This procedure restores the changed policy settings, not the original ownership or keys. Retain the provisioned private key for future authenticated changes.</p>
+</blockquote>
+<h4 id="optional-factory-reset">Optional factory reset<a class="headerlink" href="#optional-factory-reset" title="Permanent link">&para;</a></h4>
+<p>To restore the device to its factory state instead of only reverting the policy settings, optionally perform a factory reset using Edge Protect Tools v2.2.0. This is not required for the policy-only procedure above.</p>
+<blockquote>
+<p><strong>Warning:</strong> A factory reset is a destructive operation, not a normal reboot. Back up any device data you need and retain your local keys and certificates before proceeding.</p>
+</blockquote>
+<p>Connect the kit's KitProg3 program/debug USB connector to the PC. From the application directory, run the command matching the device's silicon revision:</p>
+<p><strong>B0 silicon</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>--rev<span class="w"> </span>B0<span class="w"> </span>factory-reset
+</code></pre></div>
+<p><strong>B1 silicon (default)</strong></p>
+<div class="highlight"><pre><span></span><code>edgeprotecttools<span class="w"> </span>-t<span class="w"> </span>pse8xs2<span class="w"> </span>factory-reset
+</code></pre></div>
+<p>Check the logs to confirm that the factory reset completed successfully. If you repeat the secure application training, perform the ownership transfer and provisioning steps again.</p>
+<p><a id="appendix-a"></a></p>
+<h2 id="appendix-a-creating-a-psoc-edge-application-in-modustoolbox">Appendix A: Creating a PSOC&trade; Edge application in ModusToolbox&trade;<a class="headerlink" href="#appendix-a-creating-a-psoc-edge-application-in-modustoolbox" title="Permanent link">&para;</a></h2>
+<p>The following steps show how to create a new project for PSOC&trade; Edge in ModusToolbox&trade;, using either Visual Studio Code (VS Code) or the command-line interface (CLI).</p>
+<h3 id="creating-an-application-using-vs-code">Creating an application using VS code<a class="headerlink" href="#creating-an-application-using-vs-code" title="Permanent link">&para;</a></h3>
+<p>This appendix describes how to create and open a PSOC&trade; Edge "Hello World" application using ModusToolbox&trade; and Visual Studio Code.</p>
+<ol>
+<li>Open <strong>ModusToolbox&trade; Dashboard</strong>. Select <strong>Microsoft Visual Studio Code</strong> as the target IDE, then launch <strong>Project Creator</strong>. If ModusToolbox&trade; or Visual Studio Code is not installed, see the <a href="#required-development-tools">Required development tools</a> section</li>
+</ol>
+<p><img src="assets/images/MTB_Dashboard.png" alt="ModusToolbox&trade; Dashboard" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<ol start="2">
+<li>
+<p>Choose the PSOC&trade; Edge BSP that matches your kit: <strong>KIT_PSE84_EVAL_EPC2</strong> or <strong>KIT_PSE84_AI</strong>. Then, click <strong>Next</strong>
+<img src="assets/images/image_a1001.png" alt="Project Creator start screen" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+</li>
+<li>
+<p>Select a <strong>path</strong> for your project, ensure that <strong>target IDE</strong> is Microsoft Visual Studio Code, and then select the <strong>Hello World</strong> project under the <strong>Getting Started</strong> section
+    Optionally, rename the project and click <strong>Create</strong></p>
+<blockquote>
+<p><strong>Note:</strong> Windows has a 260-character path length limit. A long workspace path and/or a long project name may cause build issues when creating some applications.</p>
+</blockquote>
+</li>
+</ol>
+<p><img src="assets/images/image_a1002.png" alt="Project Creator target and template selection" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<ol start="4">
+<li>
+<p>After project generation completes, open the generated workspace in Visual Studio Code by opening the <code>.code-workspace</code> file created in the project folder</p>
+<blockquote>
+<p><strong>Note:</strong> Trust the workspace when prompted so the <strong>ModusToolbox™ for VS Code</strong> extension can run.</p>
+</blockquote>
+</li>
+</ol>
+<p><img src="assets/images/VSC_open1.png" alt="Open generated project in VS Code" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<ol start="5">
+<li>
+<p>The project is imported, and its files appear in Visual Studio Code. The <strong>ModusToolbox&trade; for VS Code extension</strong> can be used to build and program the project</p>
+<blockquote>
+<p><strong>Note:</strong> The <strong>ModusToolbox&trade; for VS Code extension</strong> might show some warnings. Click the corresponding buttons to fix the configuration issues.</p>
+</blockquote>
+</li>
+</ol>
+<p><img src="assets/images/VSC_open2.png" alt="Verify project in VS Code" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<h3 id="creating-an-application-using-the-cli">Creating an application using the CLI<a class="headerlink" href="#creating-an-application-using-the-cli" title="Permanent link">&para;</a></h3>
+<p>ModusToolbox™ also includes a <code>project-creator-cli</code> tool so you can create applications without a GUI, or automate project creation in scripts.</p>
+<blockquote>
+<p><strong>Note:</strong> On Windows, run CLI commands from the <code>modus-shell</code> terminal included with the ModusToolbox™ installation, instead of a standard Windows command-line application. This shell provides access to all ModusToolbox™ tools. On Linux and macOS, you can use any terminal application.</p>
+</blockquote>
+<ol>
+<li>
+<p>Open a <code>modus-shell</code> (Windows) or terminal (Linux/macOS) window, and navigate to the folder where you want to create the application</p>
+</li>
+<li>
+<p>Run the following command to list the available code examples for the <strong>KIT_PSE84_EVAL_EPC2</strong> BSP</p>
+<div class="highlight"><pre><span></span><code>project-creator-cli<span class="w"> </span>--list-apps<span class="w"> </span>KIT_PSE84_EVAL_EPC2
+</code></pre></div>
+<p>Or, use the following command for the <strong>KIT_PSE84_AI</strong> BSP:</p>
+<div class="highlight"><pre><span></span><code>project-creator-cli<span class="w"> </span>--list-apps<span class="w"> </span>KIT_PSE84_AI
+</code></pre></div>
+</li>
+<li>
+<p>Run the following command to create the <strong>PSOC™ Edge Hello World</strong> application for the EVK:</p>
+<div class="highlight"><pre><span></span><code>project-creator-cli<span class="w"> </span>--board-id<span class="w"> </span>KIT_PSE84_EVAL_EPC2<span class="w"> </span>--app-id<span class="w"> </span>mtb-example-psoc-edge-hello-world<span class="w"> </span>--user-app-name<span class="w"> </span>PSOC_Edge_Hello_World
+</code></pre></div>
+<p>Or, for the AI kit:</p>
+<p><div class="highlight"><pre><span></span><code>project-creator-cli<span class="w"> </span>--board-id<span class="w"> </span>KIT_PSE84_AI<span class="w"> </span>--app-id<span class="w"> </span>mtb-example-psoc-edge-hello-world<span class="w"> </span>--user-app-name<span class="w"> </span>PSOC_Edge_AI_Hello_World
+</code></pre></div>
+4. User can build, program, and launch other ModusToolbox&trade; tools directly from the <code>modus-shell</code> or terminal, for example <code>make build</code>, <code>make program</code>, <code>make device-configurator</code>, and <code>make library-manager</code>.
+Go to <a href="https://www.infineon.com/modustoolboxuserguide">ModusToolbox™ user guide</a> for more information
+<a id="appendix-b"></a></p>
+</li>
+</ol>
+<h2 id="appendix-b-kit_pse84_eval-details">Appendix B: KIT_PSE84_EVAL details<a class="headerlink" href="#appendix-b-kit_pse84_eval-details" title="Permanent link">&para;</a></h2>
+<h3 id="kit_pse84_eval_epc2-details">KIT_PSE84_EVAL_EPC2 details<a class="headerlink" href="#kit_pse84_eval_epc2-details" title="Permanent link">&para;</a></h3>
+<p><img src="assets/images/image_039.png" alt="KIT_PSE84_EVAL board overview" style="width:760px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th>Item</th>
+<th style="text-align: right;">No.</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Baseboard power LED (D1)</td>
+<td style="text-align: right;">26</td>
+<td>3-axis magnetometer (U4)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>KitProg3 program/debug USB-C connector (J8)</td>
+<td style="text-align: right;">27</td>
+<td>Raspberry Pi-compatible display capacitive touch connector (J41)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>PSOC&trade; 5LP-based KitProg3 programmer and debugger (CY8C5868LTI-LP039, U2)</td>
+<td style="text-align: right;">28</td>
+<td>Linear potentiometer (R34)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Reset button (SW1)</td>
+<td style="text-align: right;">29</td>
+<td>Analog microphones (IM73A135V01XTSA1 - U36, U37)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>KitProg3 status LED (D2)</td>
+<td style="text-align: right;">30</td>
+<td>User LEDs (D3, D4, D5)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>PSOC&trade; Edge E84 MCU ETM/JTAG debug and trace header (J15)</td>
+<td style="text-align: right;">31</td>
+<td>Thermistor (TH1)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>PSOC&trade; Edge E84 MCU 10-pin SWD/JTAG program and debug header (J16)</td>
+<td style="text-align: right;">32</td>
+<td>CAPSENSE&trade; buttons and slider (CSB1, CSB2, CSS1)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Alternative serial interface configuration headers (J20, J21)</td>
+<td style="text-align: right;">33</td>
+<td>BOOT configuration switch (SW6)</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>PSOC&trade; Edge E84 MCU USB host Type-A connector (J27)</td>
+<td style="text-align: right;">34</td>
+<td>Proximity sense connector (J19)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>USB-C power delivery (PD) fault LED (D6)</td>
+<td style="text-align: right;">35</td>
+<td>I/O headers compatible with Arduino UNO R3 (J2, J3, J4)</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Custom display capacitive touch panel connector (J37)**</td>
+<td style="text-align: right;">36</td>
+<td>Alternative serial interface I/O header (J14)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>PSOC&trade; Edge E84 MCU USB-C connector (J30)</td>
+<td style="text-align: right;">37</td>
+<td>Power header compatible with Arduino UNO R3 (J1)</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>External power supply VIN connector (J31)</td>
+<td style="text-align: right;">38</td>
+<td>PSOC&trade; Edge E84 MCU expansion I/O headers (J6, J7, J40)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>PSOC&trade; Edge E84 MCU user buttons (SW2, SW4)</td>
+<td style="text-align: right;">39</td>
+<td>MicroSD card holder (J35)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>M.2 (B-key) memory interface connector (J29)</td>
+<td style="text-align: right;">40</td>
+<td>Infineon's Shield2Go interface headers (J10, J12)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>128 Mb Octal-SPI HYPERRAM&trade; (S70KS1283GABHI020, U12)***</td>
+<td style="text-align: right;">41</td>
+<td>PDM microphones (IM72D128V01XTMA1 - U7, U8)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Processor System on Module (SoM) 260-pin SODIMM connector (J28)</td>
+<td style="text-align: right;">42</td>
+<td>mikroBUS compatible headers by Mikroelektronika (J9, J17)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>CYW55513 tri-band (Wi-Fi &amp; Bluetooth&reg;) combo radio (U3) section</td>
+<td style="text-align: right;">43</td>
+<td>Extended I2S header (J11)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Processor System on Module (SoM) power LED (D3)</td>
+<td style="text-align: right;">44</td>
+<td>6-axis accelerometer and gyroscope IMU (U5)</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>1 Gb Octal-SPI NOR flash (S28HS01GTGZBH1030, U10)***</td>
+<td style="text-align: right;">45</td>
+<td>M.2 (E-key) radio interface connector (J13)</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>128-Mb Quad-SPI NOR flash (S25FS128SAGMFB100, U11)</td>
+<td style="text-align: right;">46</td>
+<td>PSOC&trade; Edge E84 MCU power selection/monitoring headers (J18, J22, J23, J24, J25, J26)</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>MIPI-DSI custom display connector (J38)**</td>
+<td style="text-align: right;">47</td>
+<td>Headphone connector (J34)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>PSOC&trade; Edge E84 MCU (PSE846GPS2DBZC4A, U1)</td>
+<td style="text-align: right;">48</td>
+<td>Speaker (ACC6)</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>PSOC&trade; 4000T CAPSENSE&trade; co-processor (U9)***</td>
+<td style="text-align: right;">49</td>
+<td>RJ45 Ethernet MagJack connector (J5)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>Raspberry Pi-compatible MIPI-DSI display connector (J39)**</td>
+<td style="text-align: right;">50</td>
+<td>KitProg3 programming mode selection button (SW3)</td>
+</tr>
+</tbody>
+</table>
+<p>*Footprint only, not populated on the board</p>
+<p>**Component at the bottom side of the baseboard</p>
+<p>***Component at the bottom side of the SoM</p>
+<p><a id="appendix-c"></a></p>
+<h2 id="appendix-c-kit_pse84_ai-details">Appendix C: KIT_PSE84_AI details<a class="headerlink" href="#appendix-c-kit_pse84_ai-details" title="Permanent link">&para;</a></h2>
+<h3 id="kit_pse84_ai-details">KIT_PSE84_AI details<a class="headerlink" href="#kit_pse84_ai-details" title="Permanent link">&para;</a></h3>
+<p><img src="assets/images/image_002.png" alt="PSOC Edge AI kit top and bottom views" style="width:631px; max-width:100%; height:auto; display:block; margin:0 auto;" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th>Item</th>
+<th style="text-align: right;">No.</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>PSOC&trade; Edge E84 USB-C device/host connector (J2)</td>
+<td style="text-align: right;">17</td>
+<td>Raspberry Pi compatible MIPI-DSI display connector (J10)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>PSOC&trade; Edge E84 MCU user button (SW1)</td>
+<td style="text-align: right;">18</td>
+<td>PSOC™ Edge E84 MCU 10-pin SWD/JTAG program and debug header (J4)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>PSOC&trade; Edge E84 USB-C host/device mode indication LEDs (D11, D14)</td>
+<td style="text-align: right;">19</td>
+<td>128-Mbit Octal-SPI HYPERRAM™ (S70KS1283GABHI020, U3)</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>KitProg3 program/debug USB-C connector (J1)</td>
+<td style="text-align: right;">20</td>
+<td>3.3 V supported I/O expansion header (J14)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>KitProg3 status LED (LED4)</td>
+<td style="text-align: right;">21</td>
+<td>Battery input connector (J3)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>6-axis IMU, Bosch Sensortec (BMI270, U18)</td>
+<td style="text-align: right;">22</td>
+<td>Power LED (LED5)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>User LEDs (LED1, LED2, LED3)</td>
+<td style="text-align: right;">23</td>
+<td>XENSIV&trade; digital MEMS microphones (IM73D122V01, U7, U8)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Humidity and temperature sensor, Sensirion (SHT40-AD1B-R2, U22)</td>
+<td style="text-align: right;">24</td>
+<td>Speaker connector output (J8)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>XENSIV&trade; 60 GHz RADAR sensor (BGT60TR13C, U5)</td>
+<td style="text-align: right;">25</td>
+<td>Audio DAC and amplifier (U28)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>XENSIV&trade; digital barometric pressure sensor with built-in temperature sensor (DPS368, U6)</td>
+<td style="text-align: right;">26</td>
+<td>512 Mb Quad-SPI NOR flash (S25HS512TFABHI013, U4)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>PSOC&trade; Edge E84 MCU reset button (SW2)</td>
+<td style="text-align: right;">27</td>
+<td>Analog microphones (IM73A135V01XTSA1, U9, U10)**</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>3-axis magnetometer, Bosch Sensortec (BMM350, U20)</td>
+<td style="text-align: right;">28</td>
+<td>Display power and capacitive touch I2C connector (J16)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>PSOC&trade; Edge E84 MCU (PSE846GPS2DBZC4A, U1)</td>
+<td style="text-align: right;">29</td>
+<td>I2C interface (J7)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Expansion I/O headers (J5)*</td>
+<td style="text-align: right;">30</td>
+<td>Analog I/O interface header (J17)*</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>CYW55513-based Murata Type 2FY radio module (LBEE5HY2FY, U25)</td>
+<td style="text-align: right;">31</td>
+<td>KitProg3 (PSOC&trade; 5LP) programmer and debugger (CY8C5868LTI-LP039, U2)</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Wi-Fi/Bluetooth&reg; antenna (ANT1)</td>
+<td style="text-align: right;">32</td>
+<td>KitProg3 programming mode selection button (SW3)**</td>
+</tr>
+</tbody>
+</table>
+<p>*Footprint only, not populated on the board</p>
+<p>**Component at the bottom side of the board</p>
+<h2 id="revision-history">Revision history<a class="headerlink" href="#revision-history" title="Permanent link">&para;</a></h2>
+<table><thead><tr><th><p>Document revision</p></th><th><p>Date</p></th><th><p>Description of changes</p></th></tr></thead><tbody><tr><td><p>**</p></td><td><p>2025-11-14</p></td><td><p>Initial release</p></td></tr><tr><td><p>*A</p></td><td><p>2026-02-16</p></td><td><p>Fixed list of components for <a href="#appendix-b">PSOC&trade; Edge EVK details</a>.</p><p>Updated section <a href="#_Revert_to_default">Revert to default configuration</a>.</p></td></tr><tr><td><p>*B</p></td><td><p>2026-06-04</p></td><td><p>Added the KIT_PSE84_AI details.</p></td></tr><tr><td><p>*C</p></td><td><p>2026-07-18</p></td><td><p>Added information to determine the silicon revision before using the Edge Protect Tools commands.</p></td></tr><tr><td><p>*D</p></td><td><p>2026-12-06</p></td><td><p>Converted the training manual to Markdown and published the MkDocs site.</p><p>Updated tool versions.</p><p>Updated instructions to use VS Code.</p></td></tr></tbody></table>
+
+<h2 id="disclaimer">Disclaimer<a class="headerlink" href="#disclaimer" title="Permanent link">&para;</a></h2>
+<p>All referenced product or service names and trademarks are the property of their respective owners.</p>
+<p>The Bluetooth® word mark and logos are registered trademarks owned by Bluetooth SIG, Inc., and any use of such marks by Infineon is under license.</p>
+<p>PSOC™, formerly known as PSoC™, is a trademark of Infineon Technologies. Any references to PSoC™ in this document or others shall be deemed to refer to PSOC™.</p>
+<hr />
+<p>(c) 2026, Infineon Technologies AG, or an affiliate of Infineon Technologies AG. All rights reserved.
+This software, associated documentation and materials ("Software") is owned by Infineon Technologies AG or one of its affiliates ("Infineon") and is protected by and subject to worldwide patent protection, worldwide copyright laws, and international treaty provisions. Therefore, you may use this Software only as provided in the license agreement accompanying the software package from which you obtained this Software. If no license agreement applies, then any use, reproduction, modification, translation, or compilation of this Software is prohibited without the express written permission of Infineon.
+<br>
+Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A SPECIFIC USE/PURPOSE OR MERCHANTABILITY. Infineon reserves the right to make changes to the Software without notice. You are responsible for properly designing, programming, and testing the functionality and safety of your intended application of the Software, as well as complying with any legal requirements related to its use. Infineon does not guarantee that the Software will be free from intrusion, data theft or loss, or other breaches ("Security Breaches"), and Infineon shall have no liability arising out of any Security Breaches. Unless otherwise explicitly approved by Infineon, the Software may not be used in any application where a failure of the Product or any consequences of the use thereof can reasonably be expected to result in personal injury.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "navigation.footer", "navigation.expand", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="javascripts/collapsible.js"></script>
+      
+        <script src="javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

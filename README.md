@@ -24,10 +24,12 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
   - For PSOC™ Edge trainings, from beginner tutorials to advanced trainings, please visit the [PSOC™ Edge training collection at Infineon Academy](https://infineon-academy.csod.com/ui/lms-learner-playlist/PlaylistDetails?playlistId=8f04565f-88f4-4ca7-83b3-22e501656fbd).
 
 ### Tools (see [training manual](#content) for versions and installation instructions)
-- [ModusToolbox™ with Eclipse IDE](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup)
-- [Edge Protect Security Suite](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup)
-- [ModusToolbox™ Programming tools](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup)
-- Terminal emulator
+- [ModusToolbox™](https://softwaretools.infineon.com/tools/com.ifx.tb.tool.modustoolboxsetup)
+- [Visual Studio Code](https://code.visualstudio.com/) with the **Infineon ModusToolbox™ for VS Code** extension
+- Edge Protect Security Suite
+- ModusToolbox™ Programming Tools
+- BSP matching your kit: KIT_PSE84_EVAL_EPC2 or KIT_PSE84_AI
+- Serial terminal emulator
 
 ## Hardware
 - [KIT_PSE84_EVAL](https://www.infineon.com/evaluation-board/KIT-PSE84-EVAL)
@@ -53,13 +55,14 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 ## Expected outcome
 - Understand fundamental concepts of security.
 - Get familiar with the PSOC™ Edge security architecture and features.
-- Understand how to transfer the ownership of PSOC™ Edge and how to modify the policy file for development.
+- Understand how to transfer ownership of PSOC™ Edge and how to modify the policy file for development.
 
 ## Content
 - [Training video at Infineon Academy](https://infineon-academy.csod.com/samldefault.aspx?ouid=1&returnURL=%252fDeepLink%252fProcessRedirect.aspx%253fmodule%253dlodetails%2526lo%253d28f341de-0dfd-4066-ba33-30c9aa1e355b)
 - [Presentation](./Presentation/Introduction_to_PSOC(TM)_Edge_Security.pdf)
-- [Training manual](./Manual/PSE84_Security_Introduction_Training_Manual.pdf)
-- [Solution to labs](./Lab_Source/)
+- [Training manual source](./Manual/PSE84_Security_Introduction_Training_Manual.md)
+- [Training manual web page](https://infineon.github.io/mtb-training-psoc-edge-security-intro/PSE84_Security_Introduction_Training_Manual.html)
+- [Solution to labs](https://github.com/Infineon/mtb-training-psoc-edge-security-intro/tree/main/Lab_Source/)
 
 ## More PSOC™ Edge training
 - [PSOC™ Edge E8x2/E8x3/E8x5/E8x6 training](https://github.com/Infineon/psoc-training-edge-e8x6) — Landing page with the full learning path and all PSOC™ Edge trainings, including security, graphics, voice and audio, and machine learning.
@@ -76,7 +79,8 @@ Edge Protect Tools, provisioning the device, and enabling secured boot.
 
 | Date | Version | Description |
 | ---- | ------- | ----------- |
-| 02/03/2026 | \*\* | First public release. |
+| 02/03/2026 | \*\* | First public release |
 | 03/17/2026 | \*A | Minor fixes to lab manual and presentation. See corresponding history. |
-| 06/22/2026 | \*B | Updated to support PSOC™ Edge AI Kit. |
+| 06/22/2026 | \*B | Updated to support PSOC™ Edge AI Kit |
 | 07/18/2026 | \*C | Added information to determine the silicon revision before using the Edge Protect Tools commands. |
+| 11/06/2026 | \*D | Converted the manual to Markdown and published the MkDocs site. Updated tool versions and instructions to use VS Code. |
